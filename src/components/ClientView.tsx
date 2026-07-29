@@ -1,6 +1,6 @@
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
-import { WhatsappLogoIcon, XIcon } from '@phosphor-icons/react'; // ou WhatsappLogo selon votre version
+import { WhatsappLogoIcon, XIcon } from '@phosphor-icons/react';
 
 export interface Dish {
   id?: string;
@@ -29,6 +29,20 @@ export default function ClientView({ dishes, categories }: ClientViewProps) {
   const { t } = useTranslation();
   const [currentFilterId, setCurrentFilterId] = useState<string>('all');
   const [selectedDish, setSelectedDish] = useState<Dish | null>(null);
+
+  // Bloque le scroll du body quand selectedDish est ouvert
+  useEffect(() => {
+    if (selectedDish) {
+      document.body.style.overflow = 'hidden';
+    } else {
+      document.body.style.overflow = 'unset';
+    }
+
+    // Nettoyage au cas où le composant est démonté
+    return () => {
+      document.body.style.overflow = 'unset';
+    };
+  }, [selectedDish]);
 
   // 1. Récupération directe de la catégorie sélectionnée
   const activeCategory = categories.find(
