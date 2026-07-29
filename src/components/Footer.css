@@ -1,0 +1,554 @@
+/* =========================================================
+   SUSHI FOR YOU — Footer
+   Même langage design que la Navbar :
+   sceau hanko, texte japonais vertical, trait pinceau, orange/noir/blanc
+   Supporte le light mode ET le dark mode via la classe .dark
+   (posée sur <html> ou <body>, comme pour la Navbar)
+   ========================================================= */
+
+@import url('https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@500;800&family=Klee+One:wght@600&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap');
+
+:root {
+    /* Palette de marque (fixe, ne change pas selon le thème) */
+    --sfy-indigo: #141414;
+    --sfy-indigo-soft: #3A3A3A;
+    --sfy-vermillion: #F2660B;
+    --sfy-vermillion-deep: #C94E0F;
+    --sfy-washi: #f8f8f8;
+    --sfy-washi-soft: #F2F2F0;
+    --sfy-sumi: rgba(23, 27, 23, 0.78);
+    --sfy-transition: 320ms cubic-bezier(0.22, 1, 0.36, 1);
+
+    /* ---- Jetons sémantiques : LIGHT MODE (valeurs par défaut) ---- */
+    --sfy-footer-bg: var(--sfy-washi-soft);
+    --sfy-footer-text-strong: var(--sfy-indigo);
+    --sfy-footer-text-soft: rgba(20, 20, 20, 0.68);
+    --sfy-footer-text-softer: rgba(20, 20, 20, 0.78);
+    --sfy-footer-border: rgba(20, 20, 20, 0.1);
+    --sfy-footer-border-social: rgba(20, 20, 20, 0.18);
+    --sfy-footer-copyright: rgba(20, 20, 20, 0.55);
+    --sfy-footer-seal-label: rgba(20, 20, 20, 0.65);
+    --sfy-footer-social-text: rgba(20, 20, 20, 0.75);
+    --sfy-footer-link-hover: var(--sfy-indigo);
+    --sfy-footer-watermark-opacity: 0.05;
+    --sfy-footer-vertical-opacity: 0.5;
+    --sfy-footer-social-hover-bg: rgba(242, 102, 11, 0.12);
+}
+
+/* ---- Jetons sémantiques : DARK MODE (surcharge via .dark) ---- */
+.dark {
+    --sfy-footer-bg: var(--sfy-sumi);
+    --sfy-footer-text-strong: var(--sfy-washi);
+    --sfy-footer-text-soft: rgba(242, 242, 240, 0.65);
+    --sfy-footer-text-softer: rgba(242, 242, 240, 0.75);
+    --sfy-footer-border: rgba(255, 255, 255, 0.08);
+    --sfy-footer-border-social: rgba(255, 255, 255, 0.15);
+    --sfy-footer-copyright: rgba(242, 242, 240, 0.5);
+    --sfy-footer-seal-label: rgba(242, 242, 240, 0.6);
+    --sfy-footer-social-text: rgba(242, 242, 240, 0.8);
+    --sfy-footer-link-hover: var(--sfy-washi);
+    --sfy-footer-watermark-opacity: 0.04;
+    --sfy-footer-vertical-opacity: 0.55;
+    --sfy-footer-social-hover-bg: rgba(242, 102, 11, 0.1);
+}
+
+/* ---------- Conteneur principal ---------- */
+
+.sfy-footer {
+    position: relative;
+    background: var(--sfy-footer-bg);
+    color: var(--sfy-footer-text-soft);
+    overflow: hidden;
+    transition: background var(--sfy-transition), color var(--sfy-transition);
+}
+
+/* Trait pinceau en haut, se dessine à l'apparition */
+.sfy-footer::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 2px;
+    background: var(--sfy-vermillion);
+    transform: scaleX(0);
+    transform-origin: left;
+    animation: sfy-footer-draw-line 900ms var(--sfy-transition) 150ms forwards;
+}
+
+@keyframes sfy-footer-draw-line {
+    to { transform: scaleX(1); }
+}
+
+/* Kanji géant en filigrane, très discret, ancré à droite */
+.sfy-footer-watermark {
+    position: absolute;
+    bottom: -40px;
+    right: -10px;
+    font-family: 'Shippori Mincho', serif;
+    font-size: 220px;
+    line-height: 1;
+    color: var(--sfy-vermillion);
+    opacity: 0;
+    pointer-events: none;
+    user-select: none;
+    animation: sfy-footer-fade-in 1200ms var(--sfy-transition) 400ms forwards;
+}
+
+@keyframes sfy-footer-fade-in {
+    to { opacity: var(--sfy-footer-watermark-opacity); }
+}
+
+/* ---------- Bande verticale de texte japonais ambiant ---------- */
+
+.sfy-footer-vertical {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    width: 28px;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    writing-mode: vertical-rl;
+    font-family: 'Klee One', sans-serif;
+    font-weight: 600;
+    font-size: 0.7rem;
+    letter-spacing: 0.35em;
+    color: var(--sfy-vermillion);
+    opacity: 0;
+    border-right: 1px solid var(--sfy-footer-border);
+    animation: sfy-footer-fade-in-text 800ms var(--sfy-transition) 600ms forwards;
+    pointer-events: none;
+}
+
+@keyframes sfy-footer-fade-in-text {
+    to { opacity: var(--sfy-footer-vertical-opacity); }
+}
+
+@media (min-width: 768px) {
+    .sfy-footer-vertical { display: flex; }
+}
+
+/* ---------- Grille de contenu ---------- */
+
+.sfy-footer-inner {
+    position: relative;
+    z-index: 1;
+    max-width: 72rem;
+    margin: 0 auto;
+    padding: 4rem 1.5rem 2rem;
+}
+
+@media (min-width: 768px) {
+    .sfy-footer-inner {
+        padding-left: 4.5rem;
+        padding-right: 3rem;
+    }
+}
+
+.sfy-footer-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 2.75rem;
+}
+
+@media (min-width: 640px) {
+    .sfy-footer-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (min-width: 1024px) {
+    .sfy-footer-grid {
+        grid-template-columns: 1.15fr 1.35fr 1fr;
+        gap: 2.5rem;
+    }
+}
+
+/* ---------- Colonne marque ---------- */
+
+.sfy-footer-brand {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+.sfy-footer-brand-row {
+    display: flex;
+    align-items: center;
+    gap: 0.85rem;
+}
+
+.sfy-footer-logo-frame {
+    position: relative;
+    width: 2.6rem;
+    height: 2.6rem;
+    flex-shrink: 0;
+}
+
+.sfy-footer-logo-frame::before {
+    content: '';
+    position: absolute;
+    inset: -4px;
+    border: 1px solid var(--sfy-vermillion);
+    border-radius: 9999px;
+    opacity: 0.4;
+}
+
+.sfy-footer-logo-frame img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 9999px;
+}
+
+.sfy-footer-wordmark {
+    display: flex;
+    flex-direction: column;
+    line-height: 1;
+}
+
+.sfy-footer-wordmark-main {
+    font-family: 'Shippori Mincho', serif;
+    font-weight: 800;
+    font-size: 1.2rem;
+    letter-spacing: 0.02em;
+    color: var(--sfy-footer-text-strong);
+}
+
+.sfy-footer-wordmark-sub {
+    font-family: 'Klee One', sans-serif;
+    font-weight: 600;
+    font-size: 0.78rem;
+    color: var(--sfy-vermillion);
+    margin-top: 1px;
+}
+
+.sfy-footer-tagline {
+    font-family: 'Zen Kaku Gothic New', sans-serif;
+    font-size: 0.85rem;
+    line-height: 1.7;
+    color: var(--sfy-footer-text-soft);
+    max-width: 26ch;
+}
+
+/* ---------- Colonnes de liens ---------- */
+
+.sfy-footer-col {
+    display: flex;
+    flex-direction: column;
+    gap: 0.95rem;
+}
+
+.sfy-footer-heading {
+    display: flex;
+    align-items: baseline;
+    gap: 0.5rem;
+    font-family: 'Zen Kaku Gothic New', sans-serif;
+    font-weight: 700;
+    font-size: 0.72rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--sfy-footer-text-strong);
+}
+
+.sfy-footer-heading-jp {
+    font-family: 'Klee One', sans-serif;
+    font-weight: 600;
+    font-size: 0.75rem;
+    letter-spacing: 0;
+    color: var(--sfy-vermillion);
+    opacity: 0.85;
+    text-transform: none;
+}
+
+.sfy-footer-links {
+    display: flex;
+    flex-direction: column;
+    gap: 0.65rem;
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.sfy-footer-link {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    width: fit-content;
+    font-family: 'Zen Kaku Gothic New', sans-serif;
+    font-size: 0.88rem;
+    color: var(--sfy-footer-text-softer);
+    text-decoration: none;
+    transition: color var(--sfy-transition);
+}
+
+.sfy-footer-link::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: -3px;
+    height: 1.5px;
+    background: var(--sfy-vermillion);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 280ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.sfy-footer-link:hover,
+.sfy-footer-link:focus-visible {
+    color: var(--sfy-footer-link-hover);
+}
+
+.sfy-footer-link:hover::after,
+.sfy-footer-link:focus-visible::after {
+    transform: scaleX(1);
+}
+
+.sfy-footer-link:focus-visible {
+    outline: 2px solid var(--sfy-vermillion);
+    outline-offset: 3px;
+}
+
+/* ---------- Carte de localisation (luxe) ---------- */
+
+.sfy-footer-map {
+    display: flex;
+    flex-direction: column;
+    gap: 0.95rem;
+}
+
+.sfy-footer-map-frame {
+    position: relative;
+    border-radius: 1.1rem;
+    overflow: hidden;
+    border: 1px solid rgba(242, 102, 11, 0.3);
+    box-shadow: 0 18px 40px -18px rgba(0, 0, 0, 0.55);
+    aspect-ratio: 16 / 11;
+    transition: border-color var(--sfy-transition), box-shadow var(--sfy-transition);
+}
+
+.sfy-footer-map-frame:hover {
+    border-color: rgba(242, 102, 11, 0.6);
+    box-shadow: 0 22px 48px -16px rgba(0, 0, 0, 0.6);
+}
+
+/* Coins ornementaux façon cadre de sceau */
+.sfy-footer-map-frame::before,
+.sfy-footer-map-frame::after {
+    content: '';
+    position: absolute;
+    width: 22px;
+    height: 22px;
+    border: 1.5px solid var(--sfy-vermillion);
+    z-index: 2;
+    pointer-events: none;
+    opacity: 0.85;
+}
+
+.sfy-footer-map-frame::before {
+    top: 9px;
+    left: 9px;
+    border-right: none;
+    border-bottom: none;
+}
+
+.sfy-footer-map-frame::after {
+    bottom: 9px;
+    right: 9px;
+    border-left: none;
+    border-top: none;
+}
+
+.sfy-footer-map-iframe {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    border: 0;
+    transition: filter var(--sfy-transition), transform 600ms var(--sfy-transition);
+}
+
+.sfy-footer-map-frame:hover .sfy-footer-map-iframe {
+    transform: scale(1.035);
+}
+
+.sfy-footer-map-caption {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    font-family: 'Zen Kaku Gothic New', sans-serif;
+}
+
+.sfy-footer-map-address {
+    font-size: 0.82rem;
+    line-height: 1.5;
+    color: var(--sfy-footer-text-soft);
+}
+
+.sfy-footer-map-link {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    flex-shrink: 0;
+    font-family: 'Klee One', sans-serif;
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: var(--sfy-vermillion);
+    text-decoration: none;
+    white-space: nowrap;
+    padding-bottom: 2px;
+    border-bottom: 1px solid rgba(242, 102, 11, 0.4);
+    transition: color var(--sfy-transition), border-color var(--sfy-transition), gap var(--sfy-transition);
+}
+
+.sfy-footer-map-link:hover,
+.sfy-footer-map-link:focus-visible {
+    color: var(--sfy-vermillion-deep);
+    border-color: var(--sfy-vermillion-deep);
+    gap: 0.55rem;
+}
+
+.sfy-footer-map-link:focus-visible {
+    outline: 2px solid var(--sfy-vermillion);
+    outline-offset: 3px;
+}
+
+/* ---------- Contact ---------- */
+
+.sfy-footer-contact-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.6rem;
+    font-family: 'Zen Kaku Gothic New', sans-serif;
+    font-size: 0.85rem;
+    color: var(--sfy-footer-text-softer);
+    line-height: 1.5;
+}
+
+.sfy-footer-contact-item svg {
+    flex-shrink: 0;
+    margin-top: 2px;
+    color: var(--sfy-vermillion);
+}
+
+/* Icônes sociales */
+.sfy-footer-social {
+    display: flex;
+    gap: 0.6rem;
+    margin-top: 0.3rem;
+}
+
+.sfy-footer-social-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 2.15rem;
+    height: 2.15rem;
+    border-radius: 9999px;
+    border: 1px solid var(--sfy-footer-border-social);
+    color: var(--sfy-footer-social-text);
+    transition: border-color var(--sfy-transition), color var(--sfy-transition), transform var(--sfy-transition), background var(--sfy-transition);
+}
+
+.sfy-footer-social-btn:hover,
+.sfy-footer-social-btn:focus-visible {
+    border-color: var(--sfy-vermillion);
+    background: var(--sfy-footer-social-hover-bg);
+    color: var(--sfy-vermillion);
+    transform: translateY(-2px);
+}
+
+.sfy-footer-social-btn:focus-visible {
+    outline: 2px solid var(--sfy-vermillion);
+    outline-offset: 2px;
+}
+
+/* ---------- Barre inférieure : sceau + copyright ---------- */
+
+.sfy-footer-bottom {
+    position: relative;
+    z-index: 1;
+    margin-top: 3rem;
+    padding-top: 1.75rem;
+    border-top: 1px solid var(--sfy-footer-border);
+    display: flex;
+    flex-direction: column-reverse;
+    align-items: center;
+    gap: 1.25rem;
+    text-align: center;
+}
+
+@media (min-width: 640px) {
+    .sfy-footer-bottom {
+        flex-direction: row;
+        justify-content: space-between;
+        text-align: left;
+    }
+}
+
+.sfy-footer-copyright {
+    font-family: 'Zen Kaku Gothic New', sans-serif;
+    font-size: 0.75rem;
+    color: var(--sfy-footer-copyright);
+    letter-spacing: 0.02em;
+}
+
+.sfy-footer-seal-row {
+    display: flex;
+    align-items: center;
+    gap: 0.65rem;
+}
+
+.sfy-footer-hanko {
+    width: 1.9rem;
+    height: 1.9rem;
+    border-radius: 9999px;
+    background: var(--sfy-vermillion);
+    color: var(--sfy-washi);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Shippori Mincho', serif;
+    font-weight: 800;
+    font-size: 0.9rem;
+    flex-shrink: 0;
+    transform: rotate(-6deg);
+    box-shadow: 0 2px 6px rgba(201, 78, 15, 0.35);
+    transition: transform var(--sfy-transition), box-shadow var(--sfy-transition);
+}
+
+.sfy-footer-seal-row:hover .sfy-footer-hanko {
+    transform: rotate(0deg) scale(1.1);
+    box-shadow: 0 4px 12px rgba(201, 78, 15, 0.45);
+}
+
+.sfy-footer-seal-label {
+    font-family: 'Klee One', sans-serif;
+    font-size: 0.78rem;
+    color: var(--sfy-footer-seal-label);
+}
+
+/* ---------- Accessibilité : mouvement réduit ---------- */
+
+@media (prefers-reduced-motion: reduce) {
+    .sfy-footer::before,
+    .sfy-footer-watermark,
+    .sfy-footer-vertical {
+        animation: none !important;
+        transform: none !important;
+        opacity: 1 !important;
+    }
+    .sfy-footer-watermark { opacity: var(--sfy-footer-watermark-opacity) !important; }
+    .sfy-footer-vertical { opacity: var(--sfy-footer-vertical-opacity) !important; }
+    .sfy-footer-hanko,
+    .sfy-footer-link::after,
+    .sfy-footer-social-btn {
+        transition: none !important;
+    }
+}

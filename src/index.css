@@ -1,0 +1,144 @@
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Inter:wght@300;400;500;600&display=swap');
+
+/* 1. La nouvelle importation unique pour Tailwind v4 */
+@import "tailwindcss";
+
+/* 2. Configuration pour forcer le mode sombre avec la classe .dark (comme dans notre code React) */
+@custom-variant dark (&:is(.dark *));
+
+/* 3. Nos couleurs et polices personnalisées (remplace le tailwind.config.js) */
+@theme {
+  --color-gold: #F2660B;
+  --color-dark: #0a0a0a;
+  --color-light: #fafafa;
+  
+  --font-serif: 'Cinzel', serif;
+  --font-sans: 'Inter', sans-serif;
+}
+
+/* 4. Votre CSS personnalisé */
+html { 
+    scroll-behavior: smooth; 
+}
+
+.glass {
+    background: rgba(255, 255, 255, 0.05);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.dark .glass {
+    background: rgba(0, 0, 0, 0.5);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.hide-scroll::-webkit-scrollbar { 
+    display: none; 
+}
+
+.fade-in {
+    animation: fadeIn 0.5s ease-in-out;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+
+
+
+/* Dégradé invisible sur les bords pour que les boutons apparaissent et disparaissent en douceur */
+.mask-edges {
+    -webkit-mask-image: linear-gradient(to right, transparent, black 10%, black 90%, transparent);
+    mask-image: linear-gradient(to right, transparent, black 10%, black 90%, transparent);
+}
+
+/* L'animation qui fait glisser toute la ligne vers la gauche */
+@keyframes infinite-scroll {
+    0% { transform: translateX(0); }
+    100% { transform: translateX(-50%); } /* -50% car la liste est doublée */
+}
+
+.animate-infinite-scroll {
+    /* 30s est la vitesse. Plus le chiffre est grand, plus c'est lent et luxueux */
+    animation: infinite-scroll 30s linear infinite;
+}
+
+
+
+
+/* =========================================================
+   STYLE DE SCROLLBAR PERSONNALISÉ (Dark & Light)
+   ========================================================= */
+
+/* --- 1. Scrollbar Globale (Toute la page) --- */
+::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+/* Mode Clair */
+::-webkit-scrollbar-thumb {
+    background-color: #d1d5db; /* gray-300 */
+    border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background-color: #9ca3af; /* gray-400 */
+}
+
+/* Mode Sombre */
+.dark ::-webkit-scrollbar-thumb {
+    background-color: #3f3f46; /* zinc-700 */
+}
+
+.dark ::-webkit-scrollbar-thumb:hover {
+    background-color: #d4af37; /* Accent doré (Gold) au survol */
+}
+
+/* --- Support Firefox --- */
+* {
+    scrollbar-width: thin;
+    scrollbar-color: #d1d5db transparent;
+}
+
+.dark * {
+    scrollbar-color: #3f3f46 transparent;
+}
+
+
+/* =========================================================
+   2. Classe spécifique `.custom-scrollbar` (pour la Modale)
+   ========================================================= */
+.custom-scrollbar::-webkit-scrollbar {
+    width: 5px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-track {
+    background: transparent;
+    margin-top: 5px;
+    margin-bottom: 5px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb {
+    background-color: rgba(156, 163, 175, 0.5); /* Semi-transparent en mode clair */
+    border-radius: 9999px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb:hover {
+    background-color: rgba(107, 114, 128, 0.8);
+}
+
+.dark .custom-scrollbar::-webkit-scrollbar-thumb {
+    background-color: rgba(63, 63, 70, 0.7); /* Zinc en mode sombre */
+}
+
+.dark .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+    background-color: #d4af37; /* Gold au survol */
+}

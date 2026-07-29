@@ -1,0 +1,312 @@
+/* =========================================================
+   SUSHI FOR YOU — Navbar
+   Direction : document officiel japonais / sceau personnel
+   Palette   : aizome (indigo), shu-iro (vermillion), washi (papier), sumi (encre)
+   ========================================================= */
+
+@import url('https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@500;800&family=Klee+One:wght@600&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap');
+
+:root {
+    --sfy-indigo: #141414;        /* noir profond — texte, cadre */
+    --sfy-indigo-soft: #3A3A3A;   /* noir adouci */
+    --sfy-vermillion: #F2660B;    /* orange vif — accent, hanko */
+    --sfy-vermillion-deep: #C94E0F; /* orange brûlé — ombres, hover */
+    --sfy-washi: #FFFFFF;         /* blanc — fond clair */
+    --sfy-washi-soft: #F2F2F0;    /* blanc cassé — nuances */
+    --sfy-sumi: rgba(205, 169, 169, 0.72);          /* noir — fond mode sombre */
+    --sfy-transition: 320ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* ---------- Conteneur principal : bandeau rectangulaire ---------- */
+
+.sfy-navbar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 50;
+    background: rgba(255, 255, 255, 0.73);
+
+    /* Ajout de l'effet blur (flou) */
+    backdrop-filter: blur(5px);
+    -webkit-backdrop-filter: blur(10px); /* Pour la compatibilité avec Safari */
+
+    border-bottom: 1px solid var(--sfy-indigo);
+    transition: background var(--sfy-transition), border-color var(--sfy-transition);
+}
+
+.dark .sfy-navbar {
+    background: var(--sfy-sumi);
+    border-bottom-color: var(--sfy-indigo-soft);
+}
+
+/* Double liseré : fine ligne indigo + trait vermillion façon tampon officiel */
+.sfy-navbar::before {
+    content: '';
+    position: absolute;
+    bottom: -4px;
+    left: 0;
+    right: 0;
+    height: 2px;
+    background: var(--sfy-vermillion);
+    transform: scaleX(0);
+    transform-origin: left;
+    animation: sfy-draw-line 900ms var(--sfy-transition) 200ms forwards;
+}
+
+@keyframes sfy-draw-line {
+    to { transform: scaleX(1); }
+}
+
+.sfy-navbar-inner {
+    max-width: 72rem;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 4.5rem;
+    padding: 0 1.5rem;
+    position: relative;
+}
+
+/* ---------- Bande verticale de texte japonais ambiant ---------- */
+
+.sfy-vertical-text {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    right: 0;
+    width: 28px;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    writing-mode: vertical-rl;
+    font-family: 'Klee One', sans-serif;
+    font-weight: 600;
+    font-size: 0.7rem;
+    letter-spacing: 0.35em;
+    color: var(--sfy-vermillion);
+    opacity: 0;
+    border-left: 1px solid rgba(27, 42, 74, 0.12);
+    animation: sfy-fade-in 800ms var(--sfy-transition) 600ms forwards;
+    pointer-events: none;
+}
+
+.dark .sfy-vertical-text {
+    border-left-color: rgba(240, 233, 216, 0.12);
+}
+
+@keyframes sfy-fade-in {
+    to { opacity: 0.55; }
+}
+
+@media (min-width: 768px) {
+    .sfy-vertical-text { display: flex; }
+}
+
+/* ---------- Bloc marque : logo + wordmark ---------- */
+
+.sfy-brand {
+    display: flex;
+    align-items: center;
+    gap: 0.85rem;
+    text-decoration: none;
+}
+
+.sfy-logo-frame {
+    position: relative;
+    width: 3.45rem;
+    height: 3.45rem;
+    flex-shrink: 0;
+}
+
+.sfy-logo-frame::before {
+    content: '';
+    position: absolute;
+    inset: -4px;
+    border: 1px solid var(--sfy-vermillion);
+    border-radius: 9999px;
+    opacity: 0.35;
+    transition: opacity var(--sfy-transition), transform var(--sfy-transition);
+}
+
+.sfy-brand:hover .sfy-logo-frame::before {
+    opacity: 0.9;
+    transform: scale(1.08) rotate(8deg);
+}
+
+.sfy-logo-frame img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 9999px;
+}
+
+.sfy-wordmark {
+    display: none;
+    flex-direction: column;
+    line-height: 1;
+}
+
+@media (min-width: 640px) {
+    .sfy-wordmark { display: flex; }
+}
+
+.sfy-wordmark-main {
+    font-family: 'Shippori Mincho', serif;
+    font-weight: 800;
+    font-size: 1.35rem;
+    letter-spacing: 0.02em;
+    color: var(--sfy-indigo);
+}
+
+.dark .sfy-wordmark-main {
+    color: var(--sfy-washi);
+}
+
+.sfy-wordmark-sub {
+    font-family: 'Klee One', sans-serif;
+    font-weight: 600;
+    font-size: 0.85rem;
+    color: var(--sfy-vermillion);
+    margin-top: 1px;
+}
+
+.sfy-wordmark-tag {
+    font-family: 'Zen Kaku Gothic New', sans-serif;
+    font-size: 0.6rem;
+    letter-spacing: 0.28em;
+    color: var(--sfy-indigo-soft);
+    opacity: 0.6;
+    margin-top: 3px;
+    text-transform: uppercase;
+}
+
+.dark .sfy-wordmark-tag {
+    color: var(--sfy-washi-soft);
+}
+
+/* ---------- Sceau Hanko : élément signature ---------- */
+
+.sfy-hanko {
+    width: 2.15rem;
+    height: 2.15rem;
+    border-radius: 9999px;
+    background: var(--sfy-vermillion);
+    color: var(--sfy-washi);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Shippori Mincho', serif;
+    font-weight: 800;
+    font-size: 1.05rem;
+    flex-shrink: 0;
+    cursor: default;
+    transform: rotate(-6deg);
+    box-shadow: 0 2px 6px rgba(201, 78, 15, 0.35);
+    transition: transform var(--sfy-transition), box-shadow var(--sfy-transition);
+}
+
+@media (min-width: 640px) {
+    .sfy-hanko { display: flex; }
+}
+
+.sfy-brand:hover .sfy-hanko {
+    transform: rotate(0deg) scale(1.12);
+    box-shadow: 0 4px 12px rgba(201, 78, 15, 0.45);
+}
+
+/* Effet "tampon" : léger enfoncement au clic */
+.sfy-hanko:active {
+    transform: scale(0.92) rotate(-3deg);
+}
+
+/* ---------- Actions à droite ---------- */
+
+.sfy-actions {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    font-family: 'Zen Kaku Gothic New', sans-serif;
+}
+
+.sfy-btn {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0.55rem 0.75rem;
+    border-radius: 6px;
+    border: none;
+    background: transparent;
+    color: var(--sfy-indigo);
+    cursor: pointer;
+    transition: color var(--sfy-transition), background var(--sfy-transition);
+}
+
+.dark .sfy-btn {
+    color: var(--sfy-washi-soft);
+}
+
+.sfy-btn:hover,
+.sfy-btn:focus-visible {
+    color: var(--sfy-vermillion);
+    background: rgba(242, 102, 11, 0.08);
+}
+
+.sfy-btn:focus-visible {
+    outline: 2px solid var(--sfy-vermillion);
+    outline-offset: 2px;
+}
+
+/* Trait de pinceau qui se dessine sous le bouton au survol */
+.sfy-btn::after {
+    content: '';
+    position: absolute;
+    left: 0.75rem;
+    right: 0.75rem;
+    bottom: 0.32rem;
+    height: 2px;
+    background: var(--sfy-vermillion);
+    transform: scaleX(0);
+    transform-origin: center;
+    transition: transform 280ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.sfy-btn:hover::after,
+.sfy-btn:focus-visible::after {
+    transform: scaleX(1);
+}
+
+.sfy-btn-label {
+    font-size: 0.68rem;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+}
+
+.sfy-divider {
+    width: 1px;
+    height: 1.35rem;
+    background: rgba(27, 42, 74, 0.15);
+}
+
+.dark .sfy-divider {
+    background: rgba(240, 233, 216, 0.15);
+}
+
+/* ---------- Accessibilité : mouvement réduit ---------- */
+
+@media (prefers-reduced-motion: reduce) {
+    .sfy-navbar::before,
+    .sfy-vertical-text {
+        animation: none !important;
+        transform: none !important;
+        opacity: 1 !important;
+    }
+    .sfy-hanko,
+    .sfy-logo-frame::before,
+    .sfy-btn::after {
+        transition: none !important;
+    }
+}
