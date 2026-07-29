@@ -110,7 +110,7 @@ export default function Footer() {
 
                         <div className="sfy-footer-contact-item">
                             <MapPinIcon size={16} weight="light" />
-                            <span>{t('footer.address', '12 rue des Cerisiers, Casablanca')}</span>
+                            <span>{t('footer.address', 'Bd bourass, Berkane 63300')}</span>
                         </div>
 
                         <div className="sfy-footer-contact-item">
