@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { XIcon } from '@phosphor-icons/react';
+import { WhatsappLogoIcon, XIcon } from '@phosphor-icons/react'; // ou WhatsappLogo selon votre version
 
 export interface Dish {
   id?: string;
@@ -183,29 +183,32 @@ export default function ClientView({ dishes, categories }: ClientViewProps) {
 
         {/* === Product Modal === */}
         {selectedDish && (
-            <div className="fixed inset-0 z-[100] flex items-center justify-center" role="dialog" aria-modal="true">
+            <div className="fixed inset-0 z-[100] flex items-center justify-center p-4 sm:p-6" role="dialog" aria-modal="true">
               <div className="absolute inset-0 bg-black/60 backdrop-blur-sm" onClick={() => setSelectedDish(null)}></div>
-              <div className="relative bg-white dark:bg-zinc-900 w-full max-w-4xl max-h-[90vh] overflow-y-auto flex flex-col md:flex-row shadow-2xl fade-in">
+
+              <div className="relative bg-white dark:bg-zinc-900 w-full max-w-4xl max-h-[90vh] overflow-y-auto flex flex-col md:flex-row rounded-2xl shadow-2xl fade-in overflow-hidden">
 
                 {/* Bouton Fermer */}
-                <button onClick={() => setSelectedDish(null)} className="absolute top-4 right-4 z-10 w-10 h-10 bg-white/50 dark:bg-black/50 backdrop-blur-md rounded-full flex items-center justify-center hover:bg-white dark:hover:bg-black transition-colors border border-transparent hover:border-gold/50 text-gray-900 dark:text-white">
+                <button
+                    onClick={() => setSelectedDish(null)}
+                    className="absolute top-4 right-4 z-20 w-10 h-10 bg-white/50 dark:bg-black/50 backdrop-blur-md rounded-full flex items-center justify-center hover:bg-white dark:hover:bg-black transition-colors border border-transparent hover:border-gold/50 text-gray-900 dark:text-white"
+                    aria-label="Fermer"
+                >
                   <XIcon size={20} />
                 </button>
 
                 {/* Section Image & Tags */}
-                <div className="md:w-1/2 h-64 md:h-auto relative">
-
-                  {/* NOUVEAU : Badges de Tags superposés sur l'image */}
+                <div className="md:w-1/2 h-64 md:h-auto relative min-h-[250px]">
+                  {/* Badges de Tags superposés sur l'image */}
                   {selectedDish.tags && selectedDish.tags.length > 0 && (
                       <div className="absolute top-4 left-4 z-10 flex flex-wrap gap-2">
                         {selectedDish.tags.map(tag => (
                             <span
                                 key={tag}
-                                className="px-3 py-1 bg-black/60 backdrop-blur-md text-gold text-[10px] sm:text-xs font-bold uppercase tracking-widest rounded-sm border border-light shadow-lg"
+                                className="px-3 py-1 bg-black/60 backdrop-blur-md text-gold text-[10px] sm:text-xs font-bold uppercase tracking-widest rounded-sm border border-gold/30 shadow-lg"
                             >
-                  {/* Si vous avez une traduction, vous pouvez utiliser {t(tag)}, sinon {tag} suffit */}
-                              {tag}
-                </span>
+                      {tag}
+                    </span>
                         ))}
                       </div>
                   )}
@@ -214,37 +217,54 @@ export default function ClientView({ dishes, categories }: ClientViewProps) {
                 </div>
 
                 {/* Section Informations */}
-                <div className="md:w-1/2 p-8 md:p-12 flex flex-col text-start">
-                  <h3 className="text-3xl font-serif mb-4 text-gray-900 dark:text-white">{selectedDish.name}</h3>
+                <div className="md:w-1/2 p-6 md:p-10 flex flex-col justify-between text-start">
+                  <div>
+                    <h3 className="text-3xl font-serif mb-2 text-gray-900 dark:text-white">{selectedDish.name}</h3>
 
-                  {/* J'ai mis le prix en doré pour rappeler le côté luxe */}
-                  <p className="text-2xl font-light mb-6 text-gold">{Number(selectedDish.price).toFixed(2)} dh</p>
+                    {/* Prix en doré */}
+                    <p className="text-2xl font-light mb-4 text-gold">{Number(selectedDish.price).toFixed(2)} DH</p>
 
-                  <div className="w-10 h-px bg-gold/50 mb-6"></div>
+                    <div className="w-10 h-px bg-gold/50 mb-6"></div>
 
-                  {selectedDish.description && (
-                      <p className="text-gray-600 dark:text-gray-400 leading-relaxed mb-8 text-sm md:text-base font-light">
-                        {selectedDish.description}
-                      </p>
-                  )}
+                    {selectedDish.description && (
+                        <p className="text-gray-600 dark:text-gray-400 leading-relaxed mb-6 text-sm md:text-base font-light">
+                          {selectedDish.description}
+                        </p>
+                    )}
 
-                  {/* NOUVEAU : Section Ingrédients (Design Luxe) */}
-                  {selectedDish.ingredients && selectedDish.ingredients.length > 0 && (
-                      <div className="mt-auto pt-6 border-t border-zinc-100 dark:border-zinc-800">
-                        <h4 className="text-xs font-serif text-gold uppercase tracking-[0.2em] mb-4">
-                          Composition
-                        </h4>
-                        <ul className="flex flex-wrap gap-x-6 gap-y-3">
-                          {selectedDish.ingredients.map((ing, i) => (
-                              <li key={i} className="flex items-center gap-2 text-sm text-gray-700 dark:text-gray-300 font-light tracking-wide">
-                                {/* Le petit point doré décoratif */}
-                                <span className="w-1 h-1 bg-gold rounded-full opacity-60"></span>
-                                {ing}
-                              </li>
-                          ))}
-                        </ul>
-                      </div>
-                  )}
+                    {/* Section Ingrédients */}
+                    {selectedDish.ingredients && selectedDish.ingredients.length > 0 && (
+                        <div className="mb-6 pt-4 border-t border-zinc-100 dark:border-zinc-800">
+                          <h4 className="text-xs font-serif text-gold uppercase tracking-[0.2em] mb-3">
+                            Composition
+                          </h4>
+                          <ul className="flex flex-wrap gap-x-5 gap-y-2">
+                            {selectedDish.ingredients.map((ing, i) => (
+                                <li key={i} className="flex items-center gap-2 text-sm text-gray-700 dark:text-gray-300 font-light tracking-wide">
+                                  <span className="w-1.5 h-1.5 bg-gold rounded-full opacity-70"></span>
+                                  {ing}
+                                </li>
+                            ))}
+                          </ul>
+                        </div>
+                    )}
+                  </div>
+
+                  {/* === NOUVEAU : BOUTON WHATSAPP === */}
+                  <div className="pt-4 border-t border-zinc-100 dark:border-zinc-800 mt-auto">
+                    <a
+                        href={`https://wa.me/212762965305?text=${encodeURIComponent(
+                            `Bonjour Sushi For You ! 🍣\nJe souhaite commander le plat suivant :\n\n- *Plat :* ${selectedDish.name}\n- *Prix :* ${Number(selectedDish.price).toFixed(2)} DH\n\nMerci !`
+                        )}`}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="w-full inline-flex items-center justify-center gap-3 bg-[#25D366] hover:bg-[#20ba5a] text-white font-medium py-3.5 px-6 rounded-xl shadow-lg shadow-emerald-900/20 hover:shadow-emerald-900/40 transition-all duration-300 transform active:scale-[0.98]"
+                    >
+                      <WhatsappLogoIcon size={22} weight="fill" />
+                      <span className="tracking-wide text-sm sm:text-base font-semibold">Commander via WhatsApp</span>
+                    </a>
+                  </div>
+
                 </div>
               </div>
             </div>
