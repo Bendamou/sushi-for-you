@@ -4,7 +4,6 @@ import {
     InstagramLogoIcon,
     MapPinIcon,
     PhoneIcon,
-    TiktokLogoIcon,
 } from '@phosphor-icons/react';
 import { useTranslation } from 'react-i18next';
 
@@ -49,7 +48,7 @@ export default function Footer() {
 
                         <div className="sfy-footer-social">
                             <a
-                                href="https://facebook.com"
+                                href="https://www.facebook.com/share/19NXGrcTtx/?mibextid=wwXIfr"
                                 target="_blank"
                                 rel="noopener noreferrer"
                                 className="sfy-footer-social-btn"
@@ -58,22 +57,13 @@ export default function Footer() {
                                 <FacebookLogoIcon size={17} weight="light" />
                             </a>
                             <a
-                                href="https://instagram.com"
+                                href="https://www.instagram.com/sushi.foryou?igsh=MXNsa2dwaWhzZHg4bA=="
                                 target="_blank"
                                 rel="noopener noreferrer"
                                 className="sfy-footer-social-btn"
                                 aria-label="Instagram"
                             >
                                 <InstagramLogoIcon size={17} weight="light" />
-                            </a>
-                            <a
-                                href="https://tiktok.com"
-                                target="_blank"
-                                rel="noopener noreferrer"
-                                className="sfy-footer-social-btn"
-                                aria-label="TikTok"
-                            >
-                                <TiktokLogoIcon size={17} weight="light" />
                             </a>
                         </div>
                     </div>
@@ -98,7 +88,7 @@ export default function Footer() {
 
                         <div className="sfy-footer-map-caption">
               <span className="sfy-footer-map-address">
-                {t('footer.address', '12 rue des Cerisiers, Casablanca')}
+                {t('footer.address', 'Bd bourass, Berkane 63300')}
               </span>
                             <a
                                 href="https://www.google.com/maps/search/?api=1&query=12+rue+des+Cerisiers,+Casablanca"
@@ -126,11 +116,11 @@ export default function Footer() {
                         <div className="sfy-footer-contact-item">
                             <PhoneIcon size={16} weight="light" />
                             <a
-                                href="tel:+212600000000"
+                                href="tel:+212762965305"
                                 className="sfy-footer-link"
                                 style={{ padding: 0 }}
                             >
-                                +212 6 00 00 00 00
+                                +212 762 96 53 05
                             </a>
                         </div>
 
